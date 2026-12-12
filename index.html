@@ -5,13 +5,13 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Paris Miss France 2027</title>
-<meta name="claude:search" content="Jeu de paris entre amis pour la soirée de l'élection Miss France 2027 avec les photos des 31 candidates régionales. Chaque joueur choisit sa gagnante, sa 1re dauphine, son top 5 et son top 15, puis on coche les résultats en direct et le classement des joueurs se met à jour avec des points. Chacun peut voter sur son téléphone : synchro en direct ou envoi des pronos par code à copier-coller. Look gala bleu roi et jaune, portraits en grille, podium et confettis. Pronostics, pool de paris, sweepstake.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
 <style>
+
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0a0e2c);--ink:light-dark(#0e1440,#eef1ff);--soft:light-dark(#4a5282,#a9b1e0);
 --card:light-dark(#eef6fb,#141a48);--line:light-dark(#d9e4f2,#252d66);
@@ -222,6 +222,31 @@ footer{padding:26px 0 40px;color:var(--soft);font-size:13px;border-top:1px solid
  .track{animation:none}
  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+
+.rounds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.tabs a[hidden]{display:none}
+.rbtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;border-radius:18px;background:var(--card);text-align:left;border:2px solid transparent;transition:transform .16s var(--ease)}
+.rbtn:active{transform:scale(.97)}
+.rbtn[aria-pressed=true]{border-color:var(--blue)}
+.rbtn b{font-size:16px}
+.rbtn small{font-size:13px;font-weight:600;color:var(--soft)}
+.rbtn.open small{color:#0e1440;background:var(--sun);padding:1px 8px;border-radius:99px}
+.banner{border-radius:22px;background:var(--deep);color:#fff;padding:18px 20px;margin-bottom:16px;display:grid;gap:12px}
+.banner h3{margin:0;font:800 clamp(22px,3.4vw,30px)/1.1 var(--ui)}
+.banner p{margin:0;color:#d6dcff}
+.voters{display:flex;flex-wrap:wrap;gap:8px}
+.voter{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:rgba(255,255,255,.1);font-weight:600;font-size:14px}
+.voter i.av{width:26px;height:26px;border-radius:50%;background:var(--pc);display:grid;place-items:center;font:800 12px var(--ui);font-style:normal;color:#0e1440}
+.voter.done{background:rgba(255,216,77,.22)}
+.wiki{font-size:13px;color:#b9c2f5}
+.mebtn{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:6px 12px 6px 6px;border-radius:999px;background:var(--card);font-weight:700;font-size:14px}
+.mebtn i.av{width:24px;height:24px;border-radius:50%;background:var(--pc);display:grid;place-items:center;font:800 12px var(--ui);font-style:normal;color:#0e1440}
+.reg{display:grid;gap:12px;margin-bottom:20px}
+.regrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:16px;background:var(--card)}
+.regrow b{display:block}
+.regrow small{color:var(--soft)}
+.empty{padding:28px;border-radius:20px;background:var(--card);text-align:center;color:var(--soft)}
+@media (max-width:560px){.rounds{gap:6px}.rbtn{padding:10px}.rbtn b{font-size:14px}.rbtn small{font-size:11px}}
 </style>
 </head>
 <body>
@@ -229,9 +254,9 @@ footer{padding:26px 0 40px;color:var(--soft);font-size:13px;border-top:1px solid
 <header class="hero">
  <div class="wrap hgrid">
   <div>
-   <p class="kick"><i class="ph-fill ph-crown-simple"></i>Samedi 12 décembre, Arena du Futuroscope</p>
+   <p class="kick"><i class="ph-fill ph-crown-simple"></i>Ce soir, 21h10 sur TF1</p>
    <h1>Miss France 2027,<br><span>le grand pari</span></h1>
-   <p class="lead">31 candidates, trois joueurs, une seule couronne. Faites vos pronos avant le direct, cochez les résultats pendant l’émission, le classement suit tout seul.</p>
+   <p class="lead">Trois manches qui suivent l’émission. Chacun vote sur son téléphone, les résultats tombent tout seuls.</p>
   </div>
   <div class="podium" id="podium" aria-label="Podium des joueurs"></div>
  </div>
@@ -240,38 +265,21 @@ footer{padding:26px 0 40px;color:var(--soft);font-size:13px;border-top:1px solid
 
 <nav class="bar">
  <div class="wrap">
-  <div class="tabs" role="tablist">
-   <a href="#pronos" id="t-pronos"><i class="ph-bold ph-hand-pointing"></i>Pronos</a>
-   <a href="#direct" id="t-direct"><i class="ph-bold ph-broadcast"></i>En direct</a>
+  <div class="tabs">
+   <a href="#jouer" id="t-jouer"><i class="ph-bold ph-hand-pointing"></i>Jouer</a>
    <a href="#classement" id="t-classement"><i class="ph-bold ph-trophy"></i>Classement</a>
+   <a href="#regie" id="t-regie"><i class="ph-bold ph-sliders-horizontal"></i>Régie</a>
   </div>
-  <div class="row"><span class="sync" id="sync">Connexion…</span><div class="mini" id="mini"></div></div>
+  <div class="row"><span class="sync" id="sync">Connexion…</span><button class="mebtn" id="meBtn"></button></div>
  </div>
 </nav>
 
 <main class="wrap">
-
- <section class="view" id="v-pronos">
-  <h2>Vos pronostics</h2>
-  <p class="sub">Choisis ton joueur, puis une catégorie, et touche les Miss. Ta gagnante entre d’office dans ton top 5 et ton top 15.</p>
-  <div class="players" id="players"></div>
-  <div id="lockNote"></div>
-  <div class="cats" id="cats"></div>
-  <div class="tools">
-   <label class="chk"><input type="checkbox" id="hide" checked> Cacher les pronos des autres</label>
-   <div class="row"><button class="btn ghost" id="sendBtn"><i class="ph-bold ph-paper-plane-tilt"></i>Envoyer mes pronos</button><button class="btn ghost" id="importBtn"><i class="ph-bold ph-clipboard-text"></i>Coller un code</button><button class="btn" id="lockBtn"></button></div>
-  </div>
-  <div class="grid" id="gridP"></div>
-  <div class="flash" id="flashP"></div>
- </section>
-
- <section class="view" id="v-direct" hidden>
-  <h2>Pendant l’émission</h2>
-  <p class="sub" id="stepHelp"></p>
-  <div class="steps" id="steps"></div>
-  <div class="prog"><i id="progBar"></i></div>
-  <div class="grid" id="gridD"></div>
-  <div class="flash" id="flashD"></div>
+ <section class="view" id="v-jouer">
+  <div class="rounds" id="rounds"></div>
+  <div class="banner" id="banner"></div>
+  <div class="cats" id="modes3"></div>
+  <div class="grid" id="gridJ"></div>
  </section>
 
  <section class="view" id="v-classement" hidden>
@@ -279,234 +287,276 @@ footer{padding:26px 0 40px;color:var(--soft);font-size:13px;border-top:1px solid
   <p class="sub" id="rankSub"></p>
   <div class="rank" id="rank"></div>
   <div class="side" id="side"></div>
-  <div class="rules">
-   <div class="rule"><b>+1</b><span>par Miss de ton top 15 qualifiée</span></div>
-   <div class="rule"><b>+3</b><span>par Miss de ton top 5 dans le vrai top 5</span></div>
-   <div class="rule"><b>+15</b><span>si ta gagnante est Miss France (+5 si elle finit 1re dauphine)</span></div>
-   <div class="rule"><b>+8</b><span>pour la 1re dauphine exacte</span></div>
-   <div class="rule"><b>+5</b><span>bonus audace : seul à avoir trouvé la Miss France</span></div>
-   <div class="rule"><b>+2</b><span>par pari flash gagné</span></div>
-  </div>
-  <div class="row" style="margin-top:28px"><button class="btn ghost" id="resetBtn"><i class="ph-bold ph-arrow-counter-clockwise"></i>Nouvelle partie</button></div>
+  <div class="rules" id="rules"></div>
+ </section>
+
+ <section class="view" id="v-regie" hidden>
+  <h2>Régie</h2>
+  <p class="sub">Les résultats arrivent tout seuls depuis Wikipédia. Ici tu peux forcer une manche ou corriger un résultat si Wikipédia traîne.</p>
+  <div class="reg" id="reg"></div>
+  <div class="cats" id="modesR"></div>
+  <div class="grid" id="gridR"></div>
+  <div class="row" style="margin-top:28px"><button class="btn ghost" id="resetBtn"><i class="ph-bold ph-arrow-counter-clockwise"></i>Nouvelle partie pour tout le monde</button></div>
  </section>
 </main>
 
-<footer><div class="wrap">Candidates et photos : site officiel Miss France. Chacun fait ses pronos sur son téléphone et les envoie à Julien avec « Envoyer mes pronos ».</div></footer>
+<footer><div class="wrap">Candidates et photos : site officiel Miss France. Résultats lus automatiquement sur Wikipédia.</div></footer>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <div class="reveal" id="reveal" hidden></div>
-<div class="dlg" id="meDlg" hidden><div class="box"><h3>À qui est ce téléphone ?</h3><p>On ouvre tes pronos directement à ton nom.</p><div class="players" id="mePick"></div></div></div>
-<div class="dlg" id="codeDlg" hidden><div class="box"><h3 id="cdT"></h3><p id="cdP"></p><textarea id="cdX" spellcheck="false" autocomplete="off" aria-label="Code des pronos"></textarea><div class="row" style="margin-top:12px"><button class="btn" id="cdGo"></button><button class="btn ghost" id="cdNo">Fermer</button></div></div></div>
-<div class="dlg" id="dlg" hidden><div class="box"><h3>Nouvelle partie ?</h3><p>Tous les pronos et les résultats seront effacés.</p><div class="row"><button class="btn" id="dlgYes">Tout effacer</button><button class="btn ghost" id="dlgNo">Annuler</button></div></div></div>
+<div class="dlg" id="meDlg" hidden><div class="box"><h3>À qui est ce téléphone ?</h3><p>Tes votes partent à ton nom.</p><div class="players" id="mePick"></div></div></div>
+<div class="dlg" id="dlg" hidden><div class="box"><h3>Nouvelle partie ?</h3><p>Tous les votes et les corrections sont effacés sur les trois téléphones.</p><div class="row"><button class="btn" id="dlgYes">Tout effacer</button><button class="btn ghost" id="dlgNo">Annuler</button></div></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.browser.min.js"></script>
 <script>
 {
 const M=[[208,"Alsace","Chiara Blazevic"],[209,"Aquitaine","Solène Videau"],[210,"Auvergne","Lina Berthelier"],[211,"Bourgogne","Ilona Perrot"],[212,"Bretagne","Margot Ferré"],[213,"Centre-Val de Loire","Justine Bourrelier"],[214,"Champagne-Ardenne","Céline Leduc"],[215,"Corse","Satine Nomary"],[216,"Côte d’Azur","May Haoues"],[217,"Franche-Comté","Emma Ninot"],[218,"Guadeloupe","Julia Désirée"],[219,"Guyane","Sandra Justine"],[220,"Île-de-France","Camilla Alash"],[221,"Languedoc","Candice Gauch"],[222,"Limousin","Élise Escuriol"],[223,"Lorraine","Léane Froment"],[224,"Martinique","Maureen-Alycia Lucéa-Merlin"],[225,"Mayotte","Emma Saïd Issouf"],[226,"Midi-Pyrénées","Carla Rachail"],[227,"Nord-Pas-de-Calais","Shana Mendes"],[228,"Normandie","Pauline Gourlez"],[229,"Nouvelle-Calédonie","Lana Prost"],[230,"Pays de la Loire","Maëlle Hamon"],[231,"Picardie","Marie Villez"],[232,"Poitou-Charentes","Mandy Goudal"],[233,"Provence","Ophélie Vitalbo"],[234,"Réunion","Laetitia Roguet"],[235,"Rhône-Alpes","Julia Grid-Constantino"],[236,"Roussillon","Juliette Gauthier"],[237,"Saint-Martin et Saint-Barth","Naïla Parotte"],[238,"Tahiti","Leia Diard"]];
 const BY={};M.forEach(m=>BY[m[0]]={id:m[0],rg:m[1],nm:m[2]});
-const OM=new Set([218,219,224,225,229,234,237,238]);
+const ALL=M.map(m=>m[0]);
 const P=[{k:"leane",n:"Léane",c:"#ff5b8f"},{k:"julien",n:"Julien",c:"#2ec4e6"},{k:"alexis",n:"Alexis",c:"#ff9a3c"}];
-const de=n=>/^[AEIOUÉ]/i.test(n)?"d’"+n:"de "+n;
 const PC={};P.forEach(p=>PC[p.k]=p);
-const CAT=[{k:"w",l:"Miss France",max:1,ic:"ph-fill ph-crown-simple"},{k:"d",l:"1re dauphine",max:1,ic:"ph-fill ph-medal"},{k:"t5",l:"Top 5",max:5,ic:"ph-fill ph-star"},{k:"t15",l:"Top 15",max:15,ic:"ph-bold ph-check"}];
-const FL=[{k:"om",q:"La gagnante vient d’Outre-mer ?",auto:1},{k:"lor",q:"Miss Lorraine, Léane Froment, entre dans le top 15 ?",auto:1},{k:"poi",q:"Miss Poitou-Charentes, qui joue à domicile au Futuroscope, entre dans le top 15 ?",auto:1},{k:"tears",q:"La nouvelle Miss France pleure en recevant sa couronne ?"}];
-const KEY="mf27-paris-v1";
+const HOST="julien";
+const Q=new URLSearchParams(location.search);
+const TOPIC=Q.get("topic")||"mf27-paris-k7q2v9x4rw-live";
+const WIKI=Q.get("wiki")||"Miss_France_2027";
+const LKEY="mf27-live-"+TOPIC;
 const $=id=>document.getElementById(id);
 const img=id=>"img/"+id+".jpg";
+const okId=i=>BY[i]?i:null;
+const uniq=a=>[...new Set(a.filter(Boolean))];
+const arr=(a,n)=>uniq((Array.isArray(a)?a:[]).map(Number).filter(i=>BY[i])).slice(0,n);
 
-const fresh=()=>({p:Object.fromEntries(P.map(p=>[p.k,{w:null,d:null,t5:[],t15:[],f:{},lock:false}])),r:{t15:[],t5:[],w:null,d:null,tears:null},cur:"leane",cat:"t15",step:"t15",hide:true});
-let S;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.p&&s.r?s:null}catch(e){return null}};
+/* ---------- state ---------- */
+const freshV=()=>Object.fromEntries(P.map(p=>[p.k,{1:[],2:[],3:{w:null,d:null}}]));
+const freshH=()=>({size:12,semi:[],t5:[],w:null,d:null,noWiki:false,f:{c1:false,o2:false,c2:false,o3:false,c3:false}});
+let V=freshV(),H=freshH(),W={semi:[],t5:[],w:null,d:null,at:0,ok:null};
+let L={};try{L=JSON.parse(localStorage.getItem(LKEY))||{}}catch(e){}
+if(!L.cid)L.cid=Math.random().toString(36).slice(2,10);
+L.mode3=L.mode3||"w";L.modeR=L.modeR||"semi";
+const saveL=()=>{try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}};
+let live=false,lastW=null;
 
-/* scoring */
-const started=()=>{const r=S.r;return r.t15.length>0||r.t5.length>0||!!r.w||!!r.d||r.tears!==null};
-const t15done=()=>S.r.t15.length>=15;
-const t5done=()=>S.r.t5.length>=5;
-const out=id=>(t15done()&&!S.r.t15.includes(id));
-function flashRes(k){const r=S.r;
- if(k==="om")return r.w?OM.has(r.w):null;
- if(k==="lor")return r.t15.includes(223)?true:(t15done()?false:null);
- if(k==="poi")return r.t15.includes(232)?true:(t15done()?false:null);
- if(k==="tears")return r.tears;return null}
-function score(k){const pl=S.p[k],r=S.r,o={};
- o.t15=pl.t15.filter(i=>r.t15.includes(i)).length;
- o.t5=pl.t5.filter(i=>r.t5.includes(i)).length*3;
- o.w=r.w&&pl.w===r.w?15:(r.d&&pl.w&&pl.w===r.d?5:0);
- o.d=r.d&&pl.d===r.d?8:0;
- o.solo=r.w&&pl.w===r.w&&P.filter(p=>S.p[p.k].w===r.w).length===1?5:0;
- o.f=FL.reduce((s,f)=>{const v=flashRes(f.k);return s+(v!==null&&pl.f[f.k]!==undefined&&pl.f[f.k]===v?2:0)},0);
- o.tot=o.t15+o.t5+o.w+o.d+o.solo+o.f;return o}
-function maxPossible(k){const pl=S.p[k],r=S.r,s=score(k);let m=s.tot;
- if(!t15done())m+=Math.min(pl.t15.filter(i=>!r.t15.includes(i)).length,15-r.t15.length);
- if(!t5done())m+=3*Math.min(pl.t5.filter(i=>!r.t5.includes(i)&&!out(i)).length,5-r.t5.length);
- const alive=i=>i&&!out(i)&&(!t5done()||r.t5.includes(i));
- if(!r.w&&alive(pl.w))m+=20;
- if(!r.d&&alive(pl.d))m+=8;
- FL.forEach(f=>{if(flashRes(f.k)===null&&pl.f[f.k]!==undefined)m+=2});
+function cleanH(h){h=h||{};const f={};["c1","o2","c2","o3","c3"].forEach(k=>f[k]=!!(h.f&&h.f[k]));return{size:+h.size===15?15:12,semi:arr(h.semi,15),t5:arr(h.t5,5),w:okId(+h.w),d:okId(+h.d),noWiki:!!h.noWiki,f}}
+function cleanV(r,v){if(r===3){v=v||{};return{w:okId(+v.w),d:okId(+v.d)}}return arr(v,r===1?15:5)}
+
+/* effective results: manual corrections plus Wikipedia */
+function R(){const uw=!H.noWiki;
+ let w=H.w||(uw?W.w:null),d=H.d||(uw?W.d:null);if(w&&d&&w===d)d=null;
+ const t5=uniq([...H.t5,...(uw?W.t5:[]),w,d]).slice(0,5);
+ const semi=uniq([...H.semi,...(uw?W.semi:[]),...t5]).slice(0,15);
+ return{semi,t5,w,d}}
+function rounds(){const r=R(),f=H.f;
+ const c1=f.c1||r.semi.length>0;
+ const c2=f.c2||r.t5.length>0;
+ const o2=c1&&(r.semi.length>=H.size||f.o2);
+ const c3=f.c3||!!r.w||!!r.d;
+ const o3=c2&&(r.t5.length>=5||f.o3);
+ return{1:c1?"closed":"open",2:c2?"closed":(o2?"open":"wait"),3:c3?"closed":(o3?"open":"wait")}}
+function curRound(){const s=rounds();if(s[3]!=="wait")return 3;if(s[2]!=="wait")return 2;return 1}
+function eligible(r){const x=R();if(r===2)return x.semi.length?x.semi:ALL;if(r===3)return x.t5.length?x.t5:(x.semi.length?x.semi:ALL);return ALL}
+const limit=r=>r===1?H.size:5;
+
+/* ---------- scoring ---------- */
+function score(k){const v=V[k],x=R(),o={};
+ o.r1=v[1].filter(i=>x.semi.includes(i)).length;
+ o.r2=v[2].filter(i=>x.t5.includes(i)).length*3;
+ const w=v[3].w,d=v[3].d;
+ o.mf=x.w&&w===x.w?10:(x.d&&w===x.d?3:0);
+ o.dau=x.d&&d===x.d?5:0;
+ o.solo=x.w&&w===x.w&&P.filter(p=>V[p.k][3].w===x.w).length===1?5:0;
+ o.r3=o.mf+o.dau+o.solo;o.tot=o.r1+o.r2+o.r3;return o}
+function maxPossible(k){const v=V[k],x=R(),s=rounds(),o=score(k);let m=o.tot;
+ if(x.semi.length<H.size){const left=H.size-x.semi.length;m+=s[1]==="open"?H.size-o.r1:Math.min(left,v[1].filter(i=>!x.semi.includes(i)).length)}
+ if(x.t5.length<5){const left=5-x.t5.length;m+=3*(s[2]!=="closed"?left:Math.min(left,v[2].filter(i=>!x.t5.includes(i)).length))}
+ if(!x.w)m+=(s[3]!=="closed"||v[3].w)?15:0;
+ if(!x.d)m+=(s[3]!=="closed"||v[3].d)?5:0;
  return m}
 const totals=()=>Object.fromEntries(P.map(p=>[p.k,score(p.k).tot]));
 const ranked=()=>{const t=totals();return P.slice().sort((a,b)=>t[b.k]-t[a.k])};
 
-/* toasts */
+/* ---------- network: ntfy ---------- */
+const seen=new Set();
+function apply(m){if(!m||typeof m!=="object")return;
+ if(m.t==="reset"){V=freshV();H=freshH();return}
+ if(m.t==="v"&&PC[m.p]&&[1,2,3].includes(m.r)){V[m.p][m.r]=cleanV(m.r,m.v);return}
+ if(m.t==="h"){H=cleanH(m.h)}}
+function update(fn){const b=totals();fn();render();if(live){diffToasts(b);const nw=R().w;if(nw&&nw!==lastW)crown(nw)}lastW=R().w}
+function send(m){m.c=L.cid;return fetch("https://ntfy.sh/"+TOPIC,{method:"POST",body:JSON.stringify(m)}).then(r=>{if(!r.ok)throw 0}).catch(()=>toast("Envoi raté. Vérifie ta connexion, ton vote est gardé sur ce téléphone."))}
+const timers={};
+function sendLater(key,mk,ms){clearTimeout(timers[key]);timers[key]=setTimeout(()=>send(mk()),ms||700)}
+let es=null;
+function connect(){setSync("wait");
+ es=new EventSource("https://ntfy.sh/"+TOPIC+"/sse?since=all");
+ es.onopen=()=>{setSync("on");if(!live)setTimeout(()=>{live=true;lastW=R().w},2500)};
+ es.onerror=()=>setSync("off");
+ es.onmessage=e=>{let d;try{d=JSON.parse(e.data)}catch(x){return}
+  if(d.event!=="message"||seen.has(d.id))return;seen.add(d.id);
+  let m;try{m=JSON.parse(d.message)}catch(x){return}
+  if(live&&m.c===L.cid)return;
+  update(()=>apply(m))}}
+function setSync(st){const el=$("sync");el.className="sync"+(st==="on"?" on":"");el.textContent=st==="on"?"En direct":st==="wait"?"Connexion…":"Reconnexion…"}
+
+/* ---------- Wikipedia ---------- */
+const norm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+const ALIAS={216:["cote d azur"],237:["saint martin et saint barthelemy","saint martin saint barthelemy","saint martin et saint barth","saint martin saint barth","saint martin"],213:["centre val de loire"],235:["rhone alpes"],229:["nouvelle caledonie"]};
+const KEYS=M.map(m=>{const nm=norm(m[2]),parts=nm.split(" ");return{id:m[0],full:nm,last:parts.slice(1).join(" "),rg:uniq([norm(m[1]),...(ALIAS[m[0]]||[])])}});
+KEYS.find(k=>k.id===235).alt="grid costantino";
+function wclean(s){return s.replace(/\[\[(?:Fichier|File|Image):[^\]]*\]\]/gi," ").replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g,"$1").replace(/\[\[([^\]]*)\]\]/g,"$1").replace(/\{\{([^}|]*)\|([^}]*)\}\}/g,"$1 $2").replace(/\{\{[^}]*\}\}/g," ").replace(/<ref[^>]*\/>|<ref[^>]*>[\s\S]*?<\/ref>/g," ").replace(/'''?/g,"")}
+function who(line){const n=" "+norm(wclean(line))+" ";
+ for(const k of KEYS){if(n.includes(" "+k.full+" ")||(k.last&&n.includes(" "+k.last+" "))||(k.alt&&n.includes(" "+k.alt+" ")))return k.id}
+ let best=null,bl=0;for(const k of KEYS)for(const r of k.rg){if(r.length>bl&&n.includes(" "+r+" ")){best=k.id;bl=r.length}}return best}
+function section(t,re){const m=re.exec(t);if(!m)return"";const rest=t.slice(m.index+m[0].length);const n=rest.search(/\n==[^=]/);return n<0?rest:rest.slice(0,n)}
+function parseWiki(t){const out={semi:[],t5:[],w:null,d:null};
+ const cl=section(t,/^==(?!=)\s*Classement[^=\n]*==\s*$/m);
+ if(cl){for(const row of cl.split(/\n\|-/)){const lines=row.split("\n");
+   const lab=norm(wclean((lines.find(l=>/^\s*!/.test(l)&&!/scope\s*=\s*"?col/.test(l))||"").replace(/^\s*!\s*(scope\s*=\s*"?row"?\s*\|)?/,"")));
+   const ids=uniq(lines.filter(l=>/^\s*[*#|]/.test(l)&&!/^\s*(\{\||\|\}|\|-)/.test(l)).map(who));
+   if(!ids.length||!lab)continue;
+   out.semi.push(...ids);
+   if(/miss france/.test(lab)){out.w=out.w||ids[0];out.t5.push(ids[0])}
+   else if(/\b1(re|ere)?\b/.test(lab)&&/dauphine/.test(lab)){out.d=out.d||ids[0];out.t5.push(ids[0])}
+   else if(/\b[2-4]e?\b/.test(lab)&&/dauphine/.test(lab))out.t5.push(...ids);
+   else if(/top 5\b/.test(lab))out.t5.push(...ids)}}
+ const an=section(t,/^==(?!=)\s*Ordre d\W*annonce[^=\n]*==\s*$/m);
+ if(an){const parts=an.split(/^===\s*([^=\n]+?)\s*===\s*$/m);
+  for(let i=1;i<parts.length;i+=2){const h=norm(parts[i]),ids=uniq(parts[i+1].split("\n").filter(l=>/^\s*[*#]/.test(l)).map(who));
+   if(/top (1[0-9]|[6-9])\b/.test(h))out.semi.push(...ids);else if(/top 5\b/.test(h)){out.t5.push(...ids);out.semi.push(...ids)}}}
+ const ib=/\|\s*nom\s*=([^\n]*)/.exec(t.slice(0,4000));
+ if(ib&&norm(wclean(ib[1]).replace(/\|.*/,""))){const id=who(ib[1]);if(id){out.w=out.w||id;out.t5.push(id);out.semi.push(id)}}
+ out.t5=uniq(out.t5).slice(0,5);out.semi=uniq([...out.semi,...out.t5]).slice(0,15);return out}
+async function pollWiki(){try{const r=await fetch("https://fr.wikipedia.org/w/api.php?action=parse&page="+encodeURIComponent(WIKI)+"&prop=wikitext&format=json&formatversion=2&origin=*&maxage=0&smaxage=0&t="+Date.now());
+  const j=await r.json();const t=j&&j.parse&&j.parse.wikitext;if(typeof t!=="string")throw 0;
+  const x=parseWiki(t);update(()=>{W={...x,at:Date.now(),ok:true}})}
+ catch(e){W.ok=false;W.at=Date.now();paintWiki()}}
+
+/* ---------- toasts, crown ---------- */
 function toast(html){const el=document.createElement("div");el.className="toast";el.innerHTML=html;$("toasts").appendChild(el);
- setTimeout(()=>{el.classList.add("bye");setTimeout(()=>el.remove(),220)},2600);
- const all=$("toasts").children;if(all.length>4)all[0].remove()}
+ setTimeout(()=>{el.classList.add("bye");setTimeout(()=>el.remove(),220)},2800);const all=$("toasts").children;if(all.length>4)all[0].remove()}
 function diffToasts(before){const after=totals();P.forEach(p=>{const d=after[p.k]-before[p.k];if(d)toast(`<span class="dot" style="--pc:${p.c}">${p.n[0]}</span>${p.n} ${d>0?"+":""}${d} pt${Math.abs(d)>1?"s":""}<span style="margin-left:auto;opacity:.7">${after[p.k]} au total</span>`)})}
-
-/* hero */
-function track(){const one=M.map(m=>`<figure><img src="${img(m[0])}" alt="" loading="lazy"><figcaption>${m[1]}</figcaption></figure>`).join("");$("track").innerHTML=one+one}
-function podium(){const t=totals(),r=ranked(),top=Math.max(1,...Object.values(t));
- const order=[r[1],r[0],r[2]];const lab=["2e","1er","3e"];
- $("podium").innerHTML=order.map((p,i)=>{const h=70+Math.round(110*(t[p.k]/top))*(t[r[0].k]?1:0)+(i===1&&t[r[0].k]?20:0);
-  return `<div class="pod ${i===1&&t[p.k]>0?"first":""}" style="--pc:${p.c}"><div class="av">${p.n[0]}</div><div class="nm">${p.n}</div><div class="blk" style="height:${t[r[0].k]?h:110}px"><div class="pts">${t[p.k]}</div><div class="pl">points</div>${t[r[0].k]?`<div class="rk">${lab[i]}</div>`:""}</div></div>`}).join("");
- $("mini").innerHTML=P.map(p=>`<span style="--pc:${p.c}"><b>${p.n[0]}</b>${t[p.k]}</span>`).join("")}
-
-/* cards */
-function buildGrid(el,mode){el.innerHTML=M.map(m=>`<button class="card" data-id="${m[0]}" data-mode="${mode}"><div class="ph"><img src="${img(m[0])}" alt="${m[2]}, Miss ${m[1]}" loading="lazy"></div><div class="badges"><span class="bl"></span><span class="br"></span></div><span class="tx"><span class="rg">Miss ${m[1]}</span><span class="nm">${m[2]}</span></span></button>`).join("")}
-function chips(id,only){return P.filter(p=>!only||p.k===only).map(p=>{const pl=S.p[p.k];if(!pl.t15.includes(id)&&pl.w!==id&&pl.d!==id)return"";
- const cls=pl.w===id?"crown":(pl.t5.includes(id)?"five":"");return `<span class="dot ${cls}" style="--pc:${p.c}" title="${p.n}">${pl.w===id?'<i class="ph-fill ph-crown-simple"></i>':p.n[0]}</span>`}).join("")}
-function paintP(){const k=S.cur,pl=S.p[k],c=PC[k].c;
- for(const el of $("gridP").children){const id=+el.dataset.id,on=pl.t15.includes(id)||pl.w===id||pl.d===id;
-  el.className="card"+(on?" on":"");el.style.setProperty("--pc",c);
-  let b="";if(pl.w===id)b+=`<span class="bdg dark" style="color:var(--sun)"><i class="ph-fill ph-crown-simple"></i>Miss France</span>`;
-  else if(pl.d===id)b+=`<span class="bdg dark"><i class="ph-fill ph-medal"></i>Dauphine</span>`;
-  else if(pl.t5.includes(id))b+=`<span class="bdg y"><i class="ph-fill ph-star"></i>Top 5</span>`;
-  else if(pl.t15.includes(id))b+=`<span class="bdg"><i class="ph-bold ph-check"></i>Top 15</span>`;
-  el.querySelector(".bl").innerHTML=b;
-  el.querySelector(".br").innerHTML=S.hide?"":P.filter(p=>p.k!==k).map(p=>chips(id,p.k)).join("")}}
-function paintD(){const r=S.r;
- for(const el of $("gridD").children){const id=+el.dataset.id;let c="card";
-  if(r.w===id)c+=" win";else if(r.t5.includes(id))c+=" t5";else if(r.t15.includes(id))c+=" q";
-  if(out(id))c+=" out";el.className=c;
-  let b="";if(r.w===id)b=`<span class="bdg y"><i class="ph-fill ph-crown-simple"></i>Miss France</span>`;
-  else if(r.d===id)b=`<span class="bdg dark"><i class="ph-fill ph-medal"></i>1re dauphine</span>`;
-  else if(r.t5.includes(id))b=`<span class="bdg y"><i class="ph-fill ph-star"></i>Top 5</span>`;
-  else if(r.t15.includes(id))b=`<span class="bdg" style="--pc:#fff"><i class="ph-bold ph-check"></i>Top 15</span>`;
-  el.querySelector(".bl").innerHTML=b;el.querySelector(".br").innerHTML=chips(id)}}
-
-/* pronos controls */
-function progress(pl){return `${pl.t15.length}/15, ${pl.t5.length}/5${pl.w?", couronne choisie":""}`}
-function paintPronos(){const k=S.cur,pl=S.p[k],locked=pl.lock||started();
- $("players").innerHTML=P.map(p=>{const q=S.p[p.k];return `<button class="pbtn" data-p="${p.k}" aria-pressed="${p.k===k}" style="--pc:${p.c}"><span class="av">${q.lock?'<i class="ph-bold ph-lock-simple"></i>':p.n[0]}</span><span><b>${p.n}${S.me===p.k?" (toi)":""}</b><small>${progress(q)}</small></span></button>`}).join("");
- $("cats").innerHTML=CAT.map(c=>{const n=c.k==="w"||c.k==="d"?(pl[c.k]?1:0):pl[c.k].length;return `<button class="cat ${n>=c.max?"full":""}" data-c="${c.k}" aria-pressed="${S.cat===c.k}"><i class="${c.ic}"></i>${c.l}<em>${n}/${c.max}</em></button>`}).join("");
- $("lockNote").innerHTML=started()?`<div class="note"><i class="ph-fill ph-lock-simple"></i>L’émission a commencé : les pronos sont figés.</div>`:(pl.lock?`<div class="note"><i class="ph-fill ph-lock-simple"></i>Pronos ${de(PC[k].n)} verrouillés.</div>`:"");
- $("lockBtn").innerHTML=pl.lock?'<i class="ph-bold ph-lock-simple-open"></i>Modifier':'<i class="ph-bold ph-lock-simple"></i>Verrouiller';
- $("lockBtn").hidden=started();$("lockBtn").className="btn"+(pl.lock?" ghost":"");
- $("hide").checked=S.hide;
- $("flashP").innerHTML=`<h2 style="font-size:28px;margin-top:8px">Paris flash ${de(PC[k].n)}</h2>`+FL.map(f=>`<div class="fq" style="--pc:${PC[k].c}"><p>${f.q}</p><div class="yn">${[true,false].map(v=>`<button data-f="${f.k}" data-v="${v}" aria-pressed="${pl.f[f.k]===v}" ${locked?"disabled":""}>${v?"Oui":"Non"}</button>`).join("")}</div></div>`).join("");
- paintP()}
-function pickP(id){const k=S.cur,pl=S.p[k];
- if(started())return toast("L’émission a commencé, les pronos sont figés.");
- if(pl.lock)return toast(`Pronos ${de(PC[k].n)} verrouillés. Touche Modifier pour changer.`);
- const c=S.cat,add=a=>{if(!pl[a].includes(id))pl[a].push(id)},rm=a=>pl[a]=pl[a].filter(x=>x!==id);
- if(c==="t15"){if(pl.t15.includes(id)){rm("t15");rm("t5");if(pl.w===id)pl.w=null;if(pl.d===id)pl.d=null}else{if(pl.t15.length>=15)return toast("Top 15 complet : retire une Miss d’abord.");add("t15")}}
- if(c==="t5"){if(pl.t5.includes(id)){rm("t5");if(pl.w===id)pl.w=null;if(pl.d===id)pl.d=null}else{if(pl.t5.length>=5)return toast("Top 5 complet : retire une Miss d’abord.");if(!pl.t15.includes(id)&&pl.t15.length>=15)return toast("Ton top 15 est plein : fais-lui de la place.");add("t5");add("t15")}}
- if(c==="w"||c==="d"){const o=c==="w"?"d":"w";if(pl[c]===id){pl[c]=null}else{
-  if(!pl.t5.includes(id)){if(pl.t5.length>=5)return toast("Ton top 5 est plein : elle doit y être.");if(!pl.t15.includes(id)&&pl.t15.length>=15)return toast("Ton top 15 est plein : fais-lui de la place.");add("t5");add("t15")}
-  if(pl[o]===id)pl[o]=null;pl[c]=id}}
- commit("p")}
-
-/* direct */
-const STEPS=[{k:"t15",l:"Top 15",ic:"ph-bold ph-check",h:"Touche les Miss au fur et à mesure de l’annonce du top 15. Les points tombent en direct."},{k:"t5",l:"Top 5",ic:"ph-fill ph-star",h:"Touche les 5 finalistes annoncées."},{k:"d",l:"1re dauphine",ic:"ph-fill ph-medal",h:"Touche la 1re dauphine quand elle est annoncée."},{k:"w",l:"Miss France",ic:"ph-fill ph-crown-simple",h:"Le grand moment : touche la nouvelle Miss France 2027."},{k:"f",l:"Paris flash",ic:"ph-bold ph-lightning",h:"Trois paris se règlent tout seuls avec les résultats. Il reste à dire si elle a pleuré."}];
-function paintDirect(){const r=S.r,st=STEPS.find(s=>s.k===S.step);
- $("steps").innerHTML=STEPS.map(s=>{const n=s.k==="t15"?r.t15.length+"/15":s.k==="t5"?r.t5.length+"/5":s.k==="f"?"":(r[s.k]?"ok":"");return `<button class="cat ${(s.k==="t15"&&t15done())||(s.k==="t5"&&t5done())||((s.k==="w"||s.k==="d")&&r[s.k])?"full":""}" data-s="${s.k}" aria-pressed="${S.step===s.k}"><i class="${s.ic}"></i>${s.l}${n?`<em>${n==="ok"?'<i class="ph-bold ph-check"></i>':n}</em>`:""}</button>`}).join("");
- $("stepHelp").textContent=st.h;
- const done=r.t15.length+r.t5.length+(r.d?1:0)+(r.w?1:0)+(r.tears!==null?1:0);$("progBar").style.transform=`scaleX(${done/23})`;
- $("gridD").hidden=S.step==="f";
- $("flashD").innerHTML=S.step!=="f"?"":FL.map(f=>{const v=flashRes(f.k);const who=P.filter(p=>v!==null&&S.p[p.k].f[f.k]===v).map(p=>p.n).join(", ");
-  return `<div class="fq ${v!==null?"ok":""}"><div><p>${f.q}</p><span class="res">${v===null?(f.auto?"Se règle avec les résultats":"À toi de dire"):(v?"Réponse : oui":"Réponse : non")+(who?`. Gagné par ${who}`:". Personne n’a trouvé")}</span></div>${f.auto?"":`<div class="yn">${[true,false].map(b=>`<button data-t="${b}" aria-pressed="${S.r.tears===b}">${b?"Oui":"Non"}</button>`).join("")}</div>`}</div>`}).join("");
- paintD()}
-function pickD(id){const r=S.r,st=S.step,before=totals(),add=a=>{if(!r[a].includes(id))r[a].push(id)},rm=a=>r[a]=r[a].filter(x=>x!==id);
- if(st==="t15"){if(r.t15.includes(id)){rm("t15");rm("t5");if(r.w===id)r.w=null;if(r.d===id)r.d=null}else{if(t15done())return toast("Les 15 sont déjà là. Retire une Miss pour corriger.");add("t15")}}
- if(st==="t5"){if(r.t5.includes(id)){rm("t5");if(r.w===id)r.w=null;if(r.d===id)r.d=null}else{if(t5done())return toast("Les 5 finalistes sont déjà là.");if(t15done()&&!r.t15.includes(id))return toast("Elle n’est pas dans le top 15.");add("t5");add("t15")}}
- if(st==="w"||st==="d"){const o=st==="w"?"d":"w";if(r[st]===id)r[st]=null;else{if(t5done()&&!r.t5.includes(id))return toast("Elle n’est pas dans le top 5.");if(!r.t5.includes(id)){if(t5done())return;add("t5");add("t15")}if(r[o]===id)r[o]=null;r[st]=id;if(st==="w")crown(id)}}
- diffToasts(before);
- if(st==="t15"&&t15done())S.step="t5";else if(st==="t5"&&t5done())S.step="d";else if(st==="d"&&r.d)S.step="w";
- commit("r")}
-function crown(id){const m=BY[id],who=P.filter(p=>S.p[p.k].w===id);
- $("reveal").innerHTML=`<div class="rbox"><img src="${img(id)}" alt="${m.nm}"><div class="in"><div class="k">Miss France 2027</div><h3>${m.nm}</h3><p>Miss ${m.rg}. ${who.length?(who.map(p=>p.n).join(" et ")+(who.length>1?" l’avaient vue gagner !":" l’avait vue gagner !")+(who.length===1?" Bonus audace +5.":"")):"Personne ne l’avait vue venir."}</p><button class="btn sun" id="rClose">Voir le classement</button></div></div>`;
+function crown(id){const m=BY[id],w=P.filter(p=>V[p.k][3].w===id);
+ $("reveal").innerHTML=`<div class="rbox"><img src="${img(id)}" alt="${m.nm}"><div class="in"><div class="k">Miss France 2027</div><h3>${m.nm}</h3><p>Miss ${m.rg}. ${w.length?(w.map(p=>p.n).join(" et ")+(w.length>1?" l’avaient choisie !":" l’avait choisie !")+(w.length===1?" Bonus audace +5.":"")):"Personne ne l’avait choisie."}</p><button class="btn sun" id="rClose">Voir le classement</button></div></div>`;
  $("reveal").hidden=false;$("rClose").onclick=()=>{$("reveal").hidden=true;location.hash="classement"};
  if(window.confetti&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const c=["#ffd84d","#2236c4","#ffffff","#ff5b8f","#2ec4e6"];confetti({particleCount:160,spread:90,origin:{y:.6},colors:c,zIndex:70});setTimeout(()=>confetti({particleCount:120,angle:60,spread:70,origin:{x:0,y:.7},colors:c,zIndex:70}),250);setTimeout(()=>confetti({particleCount:120,angle:120,spread:70,origin:{x:1,y:.7},colors:c,zIndex:70}),400)}}
 
-/* ranking */
-function paintRank(){const t=totals(),r=ranked(),cap=66;
- const lead=r[0],gap=t[r[0].k]-t[r[1].k];
- $("rankTitle").textContent=!started()?"Le classement":(gap===0?"Égalité en tête":`${lead.n} mène de ${gap} point${gap>1?"s":""}`);
- $("rankSub").textContent=!started()?"Les points tombent dès que tu coches les premiers résultats dans l’onglet En direct.":(S.r.w&&S.r.tears!==null?"C’est fini. Le classement est définitif.":S.r.w?"Couronne attribuée. Il reste à régler le pari des larmes dans Paris flash.":"Le max possible montre jusqu’où chacun peut encore monter.");
+/* ---------- hero ---------- */
+function track(){const one=M.map(m=>`<figure><img src="${img(m[0])}" alt="" loading="lazy"><figcaption>${m[1]}</figcaption></figure>`).join("");$("track").innerHTML=one+one}
+function podium(){const t=totals(),r=ranked(),top=Math.max(1,...Object.values(t)),any=t[r[0].k]>0;
+ const order=[r[1],r[0],r[2]],lab=["2e","1er","3e"];
+ $("podium").innerHTML=order.map((p,i)=>{const h=any?70+Math.round(110*t[p.k]/top)+(i===1?20:0):110;
+  return `<div class="pod ${i===1&&any?"first":""}" style="--pc:${p.c}"><div class="av">${p.n[0]}</div><div class="nm">${p.n}</div><div class="blk" style="height:${h}px"><div class="pts">${t[p.k]}</div><div class="pl">points</div>${any?`<div class="rk">${lab[i]}</div>`:""}</div></div>`}).join("")}
+
+/* ---------- play view ---------- */
+const RN={1:"Demi-finalistes",2:"Top 5",3:"Couronne"};
+const SL={open:"Ouverte",closed:"Fermée",wait:"À venir"};
+function viewRound(){const s=rounds();let r=L.round||curRound();if(s[r]==="wait"&&r>curRound())r=curRound();return r}
+function cardHTML(id){const m=BY[id];return `<button class="card" data-id="${id}"><div class="ph"><img src="${img(id)}" alt="${m.nm}, Miss ${m.rg}" loading="lazy"></div><div class="badges"><span class="bl"></span><span class="br"></span></div><span class="tx"><span class="rg">Miss ${m.rg}</span><span class="nm">${m.nm}</span></span></button>`}
+function grid(el,ids){const key=ids.join(",");if(el.dataset.key!==key){el.innerHTML=ids.map(cardHTML).join("");el.dataset.key=key}}
+function dots(id,r){return P.map(p=>{const v=V[p.k][r];if(r===3){if(v.w===id)return `<span class="dot crown" style="--pc:${p.c}" title="${p.n}"><i class="ph-fill ph-crown-simple"></i></span>`;if(v.d===id)return `<span class="dot five" style="--pc:${p.c}" title="${p.n}">${p.n[0]}</span>`;return""}
+ return v.includes(id)?`<span class="dot" style="--pc:${p.c}" title="${p.n}">${p.n[0]}</span>`:""}).join("")}
+function voteCount(k,r){const v=V[k][r];return r===3?(v.w?1:0)+(v.d?1:0):v.length}
+function paintPlay(){const s=rounds(),r=viewRound(),x=R(),me=L.me,st=s[r];
+ $("rounds").innerHTML=[1,2,3].map(n=>`<button class="rbtn ${s[n]}" data-r="${n}" aria-pressed="${n===r}"><b>Manche ${n}</b><span style="font-size:14px">${RN[n]}</span><small>${SL[s[n]]}</small></button>`).join("");
+ const lim=r===3?2:limit(r);
+ const title={1:`Choisis tes ${H.size} demi-finalistes`,2:"Choisis ton top 5",3:"Ta Miss France et ta 1re dauphine"}[r];
+ const how={open:{1:"La manche se ferme dès que la première demi-finaliste est annoncée.",2:"Parmi les qualifiées. La manche se ferme à l’annonce du top 5.",3:"Parmi les 5 finalistes. La manche se ferme à l’annonce de la 1re dauphine."}[r],
+  closed:"Manche fermée. Les votes de tout le monde sont révélés sur les photos.",
+  wait:{2:`S’ouvre quand les ${H.size} demi-finalistes sont connues.`,3:"S’ouvre quand le top 5 est connu."}[r]}[st];
+ $("banner").innerHTML=`<h3>${title}</h3><p>${how}</p><div class="voters">${P.map(p=>{const n=voteCount(p.k,r);return `<span class="voter ${n>=lim?"done":""}" style="--pc:${p.c}"><i class="av">${p.n[0]}</i>${p.n} ${n>=lim?'<i class="ph-bold ph-check"></i>':`${n}/${lim}`}</span>`}).join("")}</div><div class="wiki" id="wikiLine"></div>`;
+ paintWiki();
+ $("modes3").innerHTML=r===3&&st==="open"?[["w","Ma Miss France","ph-fill ph-crown-simple"],["d","Ma 1re dauphine","ph-fill ph-medal"]].map(([k,l,ic])=>`<button class="cat" data-m3="${k}" aria-pressed="${L.mode3===k}"><i class="${ic}"></i>${l}</button>`).join(""):"";
+ if(st==="wait"){$("gridJ").innerHTML=`<div class="empty">${how}</div>`;$("gridJ").dataset.key="";return}
+ grid($("gridJ"),eligible(r));
+ const mine=me?V[me][r]:(r===3?{}:[]),reveal=st==="closed",col=me?PC[me].c:"#2236c4";
+ for(const el of $("gridJ").children){const id=+el.dataset.id;if(!id)continue;let c="card",b="";
+  if(r===3){if(mine.w===id){c+=" on";b=`<span class="bdg dark" style="color:var(--sun)"><i class="ph-fill ph-crown-simple"></i>Ma Miss</span>`}else if(mine.d===id){c+=" on";b=`<span class="bdg dark"><i class="ph-fill ph-medal"></i>Dauphine</span>`}
+   if(x.w===id){c+=" win";b=`<span class="bdg y"><i class="ph-fill ph-crown-simple"></i>Miss France</span>`}else if(x.d===id){b=`<span class="bdg y"><i class="ph-fill ph-medal"></i>1re dauphine</span>`}}
+  else{if(mine.includes(id)){c+=" on";b=`<span class="bdg"><i class="ph-bold ph-check"></i>Mon choix</span>`}
+   const res=r===1?x.semi:x.t5,full=r===1?x.semi.length>=H.size:x.t5.length>=5;
+   if(res.includes(id)){c+=r===1?" q":" t5";b=`<span class="bdg y"><i class="ph-fill ph-star"></i>Qualifiée</span>`}else if(full)c+=" out"}
+  el.className=c;el.style.setProperty("--pc",col);el.querySelector(".bl").innerHTML=b;el.querySelector(".br").innerHTML=reveal?dots(id,r):""}}
+function paintWiki(){const el=$("wikiLine");if(!el)return;
+ if(H.noWiki){el.textContent="Résultats saisis à la main par Julien.";return}
+ if(!W.at){el.textContent="Lecture des résultats sur Wikipédia…";return}
+ const s=Math.round((Date.now()-W.at)/1000);el.textContent=W.ok?`Résultats lus sur Wikipédia il y a ${s} s. Julien peut corriger dans la régie.`:`Wikipédia ne répond pas, nouvel essai dans quelques secondes.`}
+function pickJ(id){const r=viewRound(),s=rounds(),me=L.me;
+ if(!me){$("meDlg").hidden=false;return}
+ if(s[r]!=="open")return toast(s[r]==="closed"?"Cette manche est fermée.":"Cette manche n’est pas encore ouverte.");
+ const v=V[me];
+ if(r===3){const k=L.mode3,o=k==="w"?"d":"w";if(v[3][k]===id)v[3][k]=null;else{if(v[3][o]===id)v[3][o]=null;v[3][k]=id;if(k==="w"&&!v[3].d)L.mode3="d"}}
+ else{const a=v[r];if(a.includes(id))v[r]=a.filter(i=>i!==id);else{if(a.length>=limit(r))return toast(`Tu as déjà tes ${limit(r)}. Retire une Miss d’abord.`);a.push(id)}}
+ saveL();render();sendLater("v"+r,()=>({t:"v",p:me,r,v:V[me][r]}))}
+
+/* ---------- ranking ---------- */
+function paintRank(){const t=totals(),r=ranked(),x=R(),s=rounds(),cap=H.size+15+20;
+ const gap=t[r[0].k]-t[r[1].k];
+ $("rankTitle").textContent=!t[r[0].k]?"Le classement":(gap===0?"Égalité en tête":`${r[0].n} mène de ${gap} point${gap>1?"s":""}`);
+ $("rankSub").textContent=x.w?"Couronne attribuée. Classement final.":"Le max possible montre jusqu’où chacun peut encore monter.";
  let pos=0,prev=null;
- $("rank").innerHTML=r.map((p,i)=>{const s=score(p.k);if(s.tot!==prev){pos=i+1;prev=s.tot}
-  return `<div class="rrow ${pos===1&&s.tot>0?"lead1":""}" style="--pc:${p.c}"><div class="pos">${pos}</div><div><div class="who"><span class="av">${p.n[0]}</span><b>${p.n}</b></div><div class="meter" style="width:${Math.max(2,s.tot/cap*100)}%"></div><div class="det"><span>Top 15 <b>${s.t15}</b></span><span>Top 5 <b>${s.t5}</b></span><span>Couronne <b>${s.w+s.solo}</b></span><span>Dauphine <b>${s.d}</b></span><span>Flash <b>${s.f}</b></span></div></div><div class="big">${s.tot}<small>max ${maxPossible(p.k)}</small></div></div>`}).join("");
- const showAll=!S.hide||started();
- $("side").innerHTML=P.map(p=>{const pl=S.p[p.k],rr=S.r;
-  if(!showAll)return `<div class="col" style="--pc:${p.c}"><h3>${p.n}</h3><p class="sub" style="margin:0">Pronos cachés jusqu’au début de l’émission.</p></div>`;
-  const one=(id,lab,good)=>id?`<div class="pick ${good?"good":""}"><img src="${img(id)}" alt=""><div><small>${lab}</small><b>${BY[id].nm}</b><small>Miss ${BY[id].rg}</small></div></div>`:`<div class="pick"><div></div><div><small>${lab}</small><b>Pas encore choisie</b></div></div>`;
-  return `<div class="col" style="--pc:${p.c}"><h3>${p.n}</h3>${one(pl.w,"Sa Miss France",rr.w&&pl.w===rr.w)}${one(pl.d,"Sa 1re dauphine",rr.d&&pl.d===rr.d)}<small style="color:var(--soft)">Son top 5</small><div class="mini5">${pl.t5.map(id=>`<img src="${img(id)}" alt="${BY[id].nm}" title="${BY[id].nm}" class="${rr.t5.includes(id)?"good":""}">`).join("")||"<span class='sub' style='margin:0'>Vide</span>"}</div></div>`}).join("")}
+ $("rank").innerHTML=r.map((p,i)=>{const o=score(p.k);if(o.tot!==prev){pos=i+1;prev=o.tot}
+  return `<div class="rrow ${pos===1&&o.tot>0?"lead1":""}" style="--pc:${p.c}"><div class="pos">${pos}</div><div><div class="who"><span class="av">${p.n[0]}</span><b>${p.n}</b></div><div class="meter" style="width:${Math.max(2,o.tot/cap*100)}%"></div><div class="det"><span>Demi-finalistes <b>${o.r1}</b></span><span>Top 5 <b>${o.r2}</b></span><span>Couronne <b>${o.r3}</b></span></div></div><div class="big">${o.tot}<small>max ${maxPossible(p.k)}</small></div></div>`}).join("");
+ $("side").innerHTML=P.map(p=>{const v=V[p.k],mine=p.k===L.me;
+  const row=(n,lab,ids,res)=>`<small style="color:var(--soft)">${lab}</small><div class="mini5" style="margin-bottom:10px">${(s[n]==="closed"||mine)?(ids.map(id=>`<img src="${img(id)}" alt="${BY[id].nm}" title="${BY[id].nm}" class="${res.includes(id)?"good":""}">`).join("")||"<span class='sub' style='margin:0'>Aucun vote</span>"):"<span class='sub' style='margin:0'>Caché jusqu’à la fin de la manche</span>"}</div>`;
+  const one=(id,lab,good)=>id?`<div class="pick ${good?"good":""}"><img src="${img(id)}" alt=""><div><small>${lab}</small><b>${BY[id].nm}</b><small>Miss ${BY[id].rg}</small></div></div>`:"";
+  const r3=(s[3]==="closed"||mine)?(one(v[3].w,"Sa Miss France",x.w&&v[3].w===x.w)+one(v[3].d,"Sa 1re dauphine",x.d&&v[3].d===x.d))||"<span class='sub'>Aucun vote</span>":"<span class='sub'>Caché jusqu’à la fin de la manche</span>";
+  return `<div class="col" style="--pc:${p.c}"><h3>${p.n}</h3>${row(1,"Ses demi-finalistes",v[1],x.semi)}${row(2,"Son top 5",v[2],x.t5)}<small style="color:var(--soft)">Sa couronne</small>${r3}</div>`}).join("");
+ $("rules").innerHTML=[["+1","par demi-finaliste trouvée"],["+3","par Miss de ton top 5 qualifiée"],["+10","si ta Miss France gagne (+3 si elle finit 1re dauphine)"],["+5","pour la 1re dauphine exacte"],["+5","bonus audace : seul à avoir trouvé la Miss France"]].map(([a,b])=>`<div class="rule"><b>${a}</b><span>${b}</span></div>`).join("")}
 
-/* app */
-function view(){const v=["pronos","direct","classement"].includes(location.hash.slice(1))?location.hash.slice(1):(started()?"direct":"pronos");
- ["pronos","direct","classement"].forEach(n=>{$("v-"+n).hidden=n!==v;$("t-"+n).setAttribute("aria-current",n===v?"page":"false")});return v}
-function render(){podium();const v=view();if(v==="pronos")paintPronos();if(v==="direct")paintDirect();if(v==="classement")paintRank()}
-function commit(w){save();render();if(w==="p")push("picks/"+S.cur,S.p[S.cur]);if(w==="r")push("results/live",S.r);if(w==="all"){P.forEach(p=>push("picks/"+p.k,S.p[p.k]));push("results/live",S.r)}}
+/* ---------- régie (Julien) ---------- */
+function pushH(){sendLater("h",()=>({t:"h",h:H}),500)}
+function paintRegie(){const s=rounds(),x=R();
+ const btn=(id,lab,cls)=>`<button class="btn ${cls||""}" data-act="${id}">${lab}</button>`;
+ const rowR=(n)=>{let a="";if(n===1&&s[1]==="open")a=btn("c1","Fermer la manche 1");
+  if(n===2){if(s[2]==="wait")a=btn("o2","Ouvrir maintenant","sun");else if(s[2]==="open")a=btn("c2","Fermer la manche 2")}
+  if(n===3){if(s[3]==="wait")a=btn("o3","Ouvrir maintenant","sun");else if(s[3]==="open")a=btn("c3","Fermer la manche 3")}
+  return `<div class="regrow"><div><b>Manche ${n} : ${RN[n]}</b><small>${SL[s[n]]}</small></div>${a}</div>`};
+ $("reg").innerHTML=`<div class="regrow"><div><b>Wikipédia</b><small>${W.ok?`${W.semi.length} demi-finalistes, ${W.t5.length} au top 5${W.w?", Miss France trouvée":""}`:"Pas encore de réponse"}</small></div><button class="btn ${H.noWiki?"":"ghost"}" data-act="wiki">${H.noWiki?"Réactiver Wikipédia":"Ignorer Wikipédia"}</button></div>
+ <div class="regrow"><div><b>Nombre de demi-finalistes</b><small>12 l’an dernier. Change si l’émission en annonce 15.</small></div><div class="row">${[12,15].map(n=>`<button class="cat" data-size="${n}" aria-pressed="${H.size===n}">${n}</button>`).join("")}</div></div>
+ ${[1,2,3].map(rowR).join("")}`;
+ const MR=[["semi","Demi-finaliste"],["t5","Top 5"],["d","1re dauphine"],["w","Miss France"]];
+ $("modesR").innerHTML=MR.map(([k,l])=>`<button class="cat" data-mr="${k}" aria-pressed="${L.modeR===k}">${l}<em>${k==="semi"?x.semi.length+"/"+H.size:k==="t5"?x.t5.length+"/5":(x[k]?"ok":"")}</em></button>`).join("");
+ grid($("gridR"),ALL);
+ for(const el of $("gridR").children){const id=+el.dataset.id;let c="card",b="";
+  const auto=!H.noWiki&&(W.semi.includes(id)||W.t5.includes(id)||W.w===id||W.d===id);
+  if(x.w===id){c+=" win";b=`<span class="bdg y"><i class="ph-fill ph-crown-simple"></i>Miss France</span>`}
+  else if(x.d===id)b=`<span class="bdg dark"><i class="ph-fill ph-medal"></i>1re dauphine</span>`;
+  else if(x.t5.includes(id)){c+=" t5";b=`<span class="bdg y"><i class="ph-fill ph-star"></i>Top 5</span>`}
+  else if(x.semi.includes(id)){c+=" q";b=`<span class="bdg" style="--pc:#fff"><i class="ph-bold ph-check"></i>Demi</span>`}
+  if(x.semi.length>=H.size&&!x.semi.includes(id))c+=" out";
+  el.className=c;el.querySelector(".bl").innerHTML=b;el.querySelector(".br").innerHTML=auto?`<span class="bdg dark">Wiki</span>`:""}}
+function pickR(id){const k=L.modeR,rm=a=>H[a]=H[a].filter(i=>i!==id),add=a=>{if(!H[a].includes(id))H[a].push(id)};
+ update(()=>{if(k==="semi"){if(H.semi.includes(id)){rm("semi");rm("t5");if(H.w===id)H.w=null;if(H.d===id)H.d=null}else{if(R().semi.length>=15)return;add("semi")}}
+  if(k==="t5"){if(H.t5.includes(id)){rm("t5");if(H.w===id)H.w=null;if(H.d===id)H.d=null}else{if(R().t5.length>=5&&!R().t5.includes(id))return toast("Déjà 5 finalistes.");add("t5");add("semi")}}
+  if(k==="w"||k==="d"){const o=k==="w"?"d":"w";if(H[k]===id)H[k]=null;else{if(H[o]===id)H[o]=null;H[k]=id;add("t5");add("semi")}}});
+ pushH()}
 
-/* sync between phones */
-let DB=null,canWrite=true,firstRes=true;const pend={},dirty={};
-function setSync(st){const el=$("sync");el.className="sync"+(st==="on"?" on":"");el.textContent=st==="on"?(canWrite?"Synchro en direct":"Lecture seule"):st==="wait"?"Connexion…":"Ce téléphone seulement"}
-function push(path,val){if(!DB||!canWrite)return;dirty[path]=JSON.parse(JSON.stringify(val));if(pend[path])return;pend[path]=true;
- const go=()=>{const v=dirty[path];delete dirty[path];DB.doc(path).set(v).then(()=>{if(path in dirty)go();else pend[path]=false}).catch(()=>{pend[path]=false;canWrite=false;setSync("on");toast("Ton compte ne peut pas modifier la page partagée : envoie tes pronos avec le code.")})};go()}
-const okId=i=>BY[i]?i:null;
-const arr=(a,n)=>[...new Set((Array.isArray(a)?a:[]).map(Number).filter(i=>BY[i]))].slice(0,n);
-function cleanP(o){o=o||{};const f={};FL.forEach(q=>{if(o.f&&typeof o.f[q.k]==="boolean")f[q.k]=o.f[q.k]});return{w:okId(+o.w),d:okId(+o.d),t5:arr(o.t5,5),t15:arr(o.t15,15),f,lock:!!o.lock}}
-function cleanR(o){o=o||{};return{t15:arr(o.t15,15),t5:arr(o.t5,5),w:okId(+o.w),d:okId(+o.d),tears:typeof o.tears==="boolean"?o.tears:null}}
-async function connect(){setSync("wait");const tm=setTimeout(()=>{if(!DB)setSync("off")},10000);let db=null;
- try{db=await window.claude?.use?.("db")}catch(e){db=null}
- clearTimeout(tm);if(!db){setSync("off");return}
- DB=db;setSync("on");
- P.forEach(p=>{try{db.doc("picks/"+p.k).onSnapshot(sn=>{if(!sn.exists)return;S.p[p.k]=cleanP(sn.data());save();render()},()=>setSync("off"))}catch(e){}});
- try{db.doc("results/live").onSnapshot(sn=>{if(!sn.exists){firstRes=false;return}const was=S.r.w,before=totals();S.r=cleanR(sn.data());save();
-  if(!firstRes){diffToasts(before);if(S.r.w&&S.r.w!==was)crown(S.r.w)}firstRes=false;render()},()=>setSync("off"))}catch(e){}}
+/* ---------- app ---------- */
+function view(){let v=location.hash.slice(1);if(!["jouer","classement","regie"].includes(v)||(v==="regie"&&L.me!==HOST))v="jouer";
+ ["jouer","classement","regie"].forEach(n=>{$("v-"+n).hidden=n!==v;$("t-"+n).setAttribute("aria-current",n===v?"page":"false")});
+ $("t-regie").hidden=L.me!==HOST;return v}
+function paintMe(){const p=PC[L.me];$("meBtn").innerHTML=p?`<i class="av" style="--pc:${p.c}">${p.n[0]}</i>${p.n}`:"Qui es-tu ?";$("meBtn").style.setProperty("--pc",p?p.c:"#ccc")}
+function render(){podium();paintMe();const v=view();if(v==="jouer")paintPlay();if(v==="classement")paintRank();if(v==="regie")paintRegie()}
 
-/* code exchange, for phones without an account */
-let cdMode="send";
-function sendCode(){const k=S.cur,p=S.p[k];return "MF27."+k+"."+btoa(JSON.stringify({w:p.w,d:p.d,t5:p.t5,t15:p.t15,f:p.f}))}
-function openCode(mode){cdMode=mode;const k=S.cur;
- if(mode==="send"){$("cdT").textContent=`Pronos ${de(PC[k].n)}`;$("cdP").textContent="Copie ce code et envoie-le par message à celui qui tient l’écran de la soirée. Il le colle avec « Coller un code ».";$("cdX").value=sendCode();$("cdX").readOnly=true;$("cdGo").innerHTML='<i class="ph-bold ph-copy"></i>Copier le code'}
- else{$("cdT").textContent="Coller un code";$("cdP").textContent="Colle ici le code reçu par message. Les pronos du joueur sont remplacés et verrouillés.";$("cdX").value="";$("cdX").readOnly=false;$("cdGo").innerHTML='<i class="ph-bold ph-download-simple"></i>Importer'}
- $("codeDlg").hidden=false}
-function importCode(txt){const m=String(txt).match(/MF27\.(leane|julien|alexis)\.([A-Za-z0-9+/=]+)/);if(!m)return toast("Code non reconnu. Recopie-le en entier.");
- let o;try{o=JSON.parse(atob(m[2]))}catch(e){return toast("Code abîmé. Demande-le à nouveau.")}
- if(started())return toast("L’émission a commencé, les pronos sont figés.");
- const k=m[1],c=cleanP(o);c.lock=true;S.p[k]=c;$("codeDlg").hidden=true;S.cur=k;commit();push("picks/"+k,S.p[k]);toast(`Pronos ${de(PC[k].n)} importés et verrouillés.`)}
-
-function start(d){S=(d&&d.p&&d.r)?d:(load()||fresh());
- track();buildGrid($("gridP"),"p");buildGrid($("gridD"),"d");
- $("gridP").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)pickP(+c.dataset.id)});
- $("gridD").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)pickD(+c.dataset.id)});
- $("players").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b){S.cur=b.dataset.p;commit()}});
- $("cats").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){S.cat=b.dataset.c;commit()}});
- $("steps").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){S.step=b.dataset.s;commit()}});
- $("flashP").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b||b.disabled)return;const pl=S.p[S.cur],v=b.dataset.v==="true";pl.f[b.dataset.f]=pl.f[b.dataset.f]===v?undefined:v;if(pl.f[b.dataset.f]===undefined)delete pl.f[b.dataset.f];commit("p")});
- $("flashD").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;const before=totals(),v=b.dataset.t==="true";S.r.tears=S.r.tears===v?null:v;diffToasts(before);commit("r")});
- $("lockBtn").addEventListener("click",()=>{const k=S.cur,pl=S.p[k];pl.lock=!pl.lock;if(pl.lock){toast(`Pronos ${de(PC[k].n)} verrouillés.`);if(!DB){const nx=P.find(p=>!S.p[p.k].lock);if(nx)S.cur=nx.k}}commit();push("picks/"+k,S.p[k])});
- $("hide").addEventListener("change",e=>{S.hide=e.target.checked;commit()});
- $("resetBtn").addEventListener("click",()=>{$("dlg").hidden=false});
- $("dlgNo").addEventListener("click",()=>{$("dlg").hidden=true});
- $("dlgYes").addEventListener("click",()=>{const me=S.me;S=fresh();S.me=me;if(me)S.cur=me;$("dlg").hidden=true;location.hash="pronos";commit("all")});
- $("reveal").addEventListener("click",e=>{if(e.target===$("reveal"))$("reveal").hidden=true});
- addEventListener("keydown",e=>{if(e.key==="Escape"){$("reveal").hidden=true;$("dlg").hidden=true;$("codeDlg").hidden=true}});
- addEventListener("hashchange",render);
- $("sendBtn").addEventListener("click",()=>openCode("send"));
- $("importBtn").addEventListener("click",()=>openCode("import"));
- $("cdNo").addEventListener("click",()=>{$("codeDlg").hidden=true});
- $("cdGo").addEventListener("click",async()=>{if(cdMode==="import")return importCode($("cdX").value);
-  try{await navigator.clipboard.writeText($("cdX").value);toast("Code copié. Colle-le dans ton message.")}catch(e){$("cdX").focus();$("cdX").select();toast("Copie bloquée : le code est sélectionné, copie-le à la main.")}});
- $("mePick").innerHTML=P.map(p=>`<button class="pbtn" data-me="${p.k}" style="--pc:${p.c}"><span class="av">${p.n[0]}</span><span><b>${p.n}</b></span></button>`).join("");
- $("mePick").addEventListener("click",e=>{const b=e.target.closest("[data-me]");if(!b)return;S.me=b.dataset.me;S.cur=S.me;$("meDlg").hidden=true;commit()});
- if(!S.me)$("meDlg").hidden=false;else S.cur=S.me;
- connect();
- window.claude?.hot?.snapshot?.(()=>S);
- render()}
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+track();
+$("mePick").innerHTML=P.map(p=>`<button class="pbtn" data-me="${p.k}" style="--pc:${p.c}"><span class="av">${p.n[0]}</span><span><b>${p.n}</b></span></button>`).join("");
+$("mePick").addEventListener("click",e=>{const b=e.target.closest("[data-me]");if(!b)return;L.me=b.dataset.me;saveL();$("meDlg").hidden=true;render()});
+$("meBtn").addEventListener("click",()=>{$("meDlg").hidden=false});
+$("rounds").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;const n=+b.dataset.r;if(rounds()[n]==="wait"&&n>curRound())return toast("Cette manche n’est pas encore ouverte.");L.round=n===curRound()?0:n;saveL();render()});
+$("modes3").addEventListener("click",e=>{const b=e.target.closest("[data-m3]");if(b){L.mode3=b.dataset.m3;saveL();render()}});
+$("gridJ").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)pickJ(+c.dataset.id)});
+$("modesR").addEventListener("click",e=>{const b=e.target.closest("[data-mr]");if(b){L.modeR=b.dataset.mr;saveL();render()}});
+$("gridR").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)pickR(+c.dataset.id)});
+$("reg").addEventListener("click",e=>{const b=e.target.closest("[data-act],[data-size]");if(!b)return;
+ update(()=>{if(b.dataset.size)H.size=+b.dataset.size;else if(b.dataset.act==="wiki")H.noWiki=!H.noWiki;else H.f[b.dataset.act]=true});pushH()});
+$("resetBtn").addEventListener("click",()=>{$("dlg").hidden=false});
+$("dlgNo").addEventListener("click",()=>{$("dlg").hidden=true});
+$("dlgYes").addEventListener("click",()=>{$("dlg").hidden=true;V=freshV();H=freshH();L.round=0;saveL();render();send({t:"reset"});location.hash="jouer"});
+$("reveal").addEventListener("click",e=>{if(e.target===$("reveal"))$("reveal").hidden=true});
+addEventListener("keydown",e=>{if(e.key==="Escape"){$("reveal").hidden=true;$("dlg").hidden=true}});
+addEventListener("hashchange",render);
+let lastRound=curRound();
+setInterval(()=>{paintWiki();const c=curRound();if(c!==lastRound){lastRound=c;L.round=0;saveL();if(live)toast(`<i class="ph-fill ph-bell-ringing"></i>Manche ${c} ouverte : ${RN[c]}`);render()}},3000);
+if(!L.me)$("meDlg").hidden=false;
+render();connect();pollWiki();setInterval(pollWiki,30000);
 }
 </script>
 </body>
